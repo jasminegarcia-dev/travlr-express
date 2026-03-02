@@ -4,11 +4,9 @@ const cors = require("cors");
 
 require("./app_server/models/db");
 
-// NEW: auth routes
-const authRoutes = require("./app_api/routes/auth");
-
 const travelerRouter = require("./app_server/routes/traveler");
 const apiRouter = require("./app_server/routes/api");
+const authRoutes = require("./app_server/routes/auth");
 
 const app = express();
 const port = 3000;
@@ -22,14 +20,14 @@ app.use(express.urlencoded({ extended: true }));
 app.set("views", path.join(__dirname, "app_server/views"));
 app.set("view engine", "pug");
 
-// Routes
+// Page routes
 app.use("/", travelerRouter);
 
 // API routes
 app.use("/api", apiRouter);
 
-// NEW: login route (POST /api/login)
-app.use("/api", authRoutes);
+// Auth route (POST /api/auth/login)
+app.use("/api/auth", authRoutes);
 
 // Static files
 app.use(express.static("public"));

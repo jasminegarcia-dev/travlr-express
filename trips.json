@@ -8,5 +8,9 @@
     "perPerson": 1200,
     "image": "nyc.jpg",
     "description": "Experience the energy of New York City with iconic landmarks, dining, and culture."
+  },
+  {
+    "code": "SEC999",
+    "name": "Secure Test Trip"
   }
 ]
