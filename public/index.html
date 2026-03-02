@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Travlr Getaways Website Template</title>
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			<div id="header">
+				<div id="logo">
+					<a href="index.html"><img src="images/logo.png" alt="LOGO" height="100" width="200"></a>
+				</div>
+				<div id="navigation">
+					<ul>
+						<li class="selected"><a href="index.html">Home</a></li>
+						<li><a href="travel.html">Travel</a></li>
+						<li><a href="rooms.html">Rooms</a></li>
+						<li><a href="meals.html">Meals</a></li>
+						<li><a href="news.html">News</a></li>
+						<li><a href="about.html">About</a></li>
+						<li><a href="contact.html">Contact</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div id="contents">
+				<div id="adbox">
+					<img src="images/sea-sound.jpg" alt="Img">
+					<h1>Enjoy the Summer with Us!</h1>
+					<p>
+						This website template has been designed by Free Website Templates for you, for free.
+					</p>
+				</div>
+
+				<!-- DYNAMIC TRIPS SECTION -->
+				<div id="trips" style="padding:20px;"></div>
+
+				<div id="main">
+					<div class="box">
+						<div>
+							<div>
+								<h3>Latest Blog</h3>
+								<ul>
+									<li>
+										<h4><a href="news.html">2023 Best Beaches Contest Winners</a></h4>
+										<span>April 02, 2023</span>
+										<p>Integer magna leo, posuere et dignissim vitae, porttitor at odio.</p>
+									</li>
+									<li>
+										<h4><a href="news.html">Top 10 Diving Spots</a></h4>
+										<span>May 29, 2023</span>
+										<p>Maecenas scelerisque odio quis arcu fringilla malesuada.</p>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div id="testimonials" class="box">
+						<div>
+							<div>
+								<h3>Testimonials</h3>
+								<p>
+									“In hac habitasse platea dictumst.”
+									<span>- Juan De La Cruz</span>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="sidebar">
+					<div class="section">
+						<a href="rooms.html"><img src="images/rooms.png" alt="Img"></a>
+					</div>
+					<div class="section">
+						<a href="#"><img src="images/dive-site.png" alt="Img"></a>
+					</div>
+					<div class="section">
+						<a href="#"><img src="images/food.png" alt="Img"></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="footer">
+			<div>
+				<ul class="navigation">
+					<li class="active"><a href="index.html">Home</a></li>
+					<li><a href="travel.html">Travel</a></li>
+					<li><a href="rooms.html">Rooms</a></li>
+					<li><a href="meals.html">Meals</a></li>
+					<li><a href="news.html">News</a></li>
+					<li><a href="about.html">About</a></li>
+					<li><a href="contact.html">Contact</a></li>
+				</ul>
+			</div>
+			<p>© 2023 by Travlr Getaways. All Rights Reserved</p>
+		</div>
+	</div>
+
+	<!-- FETCH API SCRIPT -->
+	<script>
+	fetch('/api/trips')
+	  .then(response => response.json())
+	  .then(data => {
+	    const tripsContainer = document.getElementById('trips');
+
+	    data.forEach(trip => {
+	      const tripDiv = document.createElement('div');
+	      tripDiv.style.marginBottom = '20px';
+	      tripDiv.innerHTML = `
+	        <h2>${trip.name}</h2>
+	        <p>${trip.description}</p>
+	        <p><strong>Length:</strong> ${trip.length}</p>
+	        <p><strong>Price:</strong> $${trip.perPerson}</p>
+	        <hr>
+	      `;
+	      tripsContainer.appendChild(tripDiv);
+	    });
+	  })
+	  .catch(error => {
+	    console.error('Error fetching trips:', error);
+	  });
+	</script>
+
+</body>
+</html>

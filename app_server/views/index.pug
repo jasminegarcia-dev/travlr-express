@@ -1,0 +1,59 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    title Travlr Getaways
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    #background
+      #page
+        #header
+          #logo
+            a(href="/")
+              img(src="/images/logo.png", alt="LOGO", height="100", width="200")
+          #navigation
+            ul
+              li
+                a(href="/") Home
+              li(class="selected")
+                a(href="/") Travel
+              li
+                a(href="/rooms") Rooms
+              li
+                a(href="/meals") Meals
+              li
+                a(href="/news") News
+              li
+                a(href="/about") About
+              li
+                a(href="/contact") Contact
+
+        #contents
+          .box
+            div
+              .body
+                h1 Travel Packages
+
+                if trips && trips.length
+                  each trip in trips
+                    h2= trip.name
+                    if trip.image
+                      img(src=`/images/${trip.image}`, alt="Trip Image")
+                    p= trip.description
+                    p
+                      strong Code:
+                      |  #{trip.code}
+                    p
+                      strong Length:
+                      |  #{trip.length}
+                    p
+                      strong Resort:
+                      |  #{trip.resort}
+                    p
+                      strong Price:
+                      |  $#{trip.perPerson}
+                else
+                  p No trips available.
+
+        #footer
+          p © 2026 Travlr Getaways

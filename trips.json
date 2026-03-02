@@ -1,0 +1,12 @@
+[
+  {
+    "code": "NYC2024",
+    "name": "New York City Getaway",
+    "length": "5 days",
+    "start": "2024-06-01",
+    "resort": "Manhattan Hotel",
+    "perPerson": 1200,
+    "image": "nyc.jpg",
+    "description": "Experience the energy of New York City with iconic landmarks, dining, and culture."
+  }
+]
